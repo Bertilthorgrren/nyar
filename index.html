@@ -1,24 +1,219 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Min nya hemsida</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>Vårt bröllop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="style.css">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+  
+  </style>
 </head>
 <body>
 
+  <main>
+  <!-- Lösen -->
+<script>
+const password = "Stockholm";
+
+// Kolla om användaren redan är godkänd
+if (localStorage.getItem("authenticated") === "true") {
+  // gör inget — sidan visas
+} else {
+  let userInput = prompt("Ange lösenord:");
+
+  if (userInput === password) {
+    // Spara att användaren är godkänd
+    localStorage.setItem("authenticated", "true");
+  } else {
+    document.body.innerHTML = "<h2>Fel lösenord</h2>";
+  }
+}
+</script>
+
+
+    
+    <!-- LOGGA -->
+  <div class="logo-container">
+    <img src="LOGGASB2.png" alt="Logga bröllop" class="logo">
+  </div>
+
+        <!-- Sara & Bertil -->
     <header>
-        <h1>Välkommen!</h1>
-        <p>Det här är min nya hemsida.</p>
+      <img src="BERTILSARA2.png" alt="Schema" class="section-image">
+        <section class="space">
+        </section>
+
+      <p>Välkomna på bröllop mellan</p>
+      <h1>Sara & Bertil</h1>
+      <div class="date">10.10.2026</div>
     </header>
 
-    <main>
-        <h2>Om hemsidan</h2>
-        <p>Här kommer jag att bygga vidare med HTML, CSS och JavaScript.</p>
-        <button onclick="alert('Hej!')">Klicka här</button>
-    </main>
+    <section>
+      <p>Vi längtar till att fira vår bröllopsdag tillsammans med er!</p>
+      <p>Här hittar ni all information och lite till.</p>
+    </section>
+   <!--
+     RSVP
+    <section>
+      <h2>RSVP</h2>
+      <p>Vi ber alla gäster att fyll i formuläret via länken.</p>
+      <p>Svara senast <strong>1 juni 2026</strong>.</p>
+      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScHrKeJ1vGrmIWcAcquOwnnVA5kGy28hq9IMCMLXmomcRIV8A/viewform" target="_blank">OSA här</a>
+    </section>
+    -->
+<div class="divider"></div>
+    
+        <!-- Schema -->
+    <section  class="y">
+      <h2>Vår bröllopsdag:</h2>
+      <img src="Tidslinje sarabertil.png" alt="Schema" class="section-simage">
+    </section>
 
+  
+      <!-- Låt -->
+
+    <div class="divider"></div>
+  <section>
+      <h2>Kom i stämning medan du läser informationen!</h2>
+    </section>
+    
+<button id="playBtn" class="button">Spela</button>
+
+<audio id="song">
+  <source src="01 Underbart.m4a" type="audio/mp4">
+  Din webbläsare stödjer inte ljud.
+</audio>
+
+<script>
+const button = document.getElementById("playBtn");
+const song = document.getElementById("song");
+
+button.addEventListener("click", function () {
+  if (song.paused) {
+    song.play();
+    button.textContent = "⏸ Pausa vår låt";
+  } else {
+    song.pause();
+    button.textContent = "🎶 Spela vår låt";
+  }
+});
+</script>
+    
+    <div class="divider"></div>
+
+   <!-- Informationen -->
+
+    <section>
+      <h2>Information</h2>
+    </section>
+    
+    <section class="two-columns">
+      <div class="column">
+      <h2>Klädkod</h2>
+      <p>Mörk kostym, slips.</p>
+        
+    </div>
+
+    <div class="column">
+      <h2>Barn</h2>
+      <p>Vi älskar era barn, men denna dag firar vi enbart med er vuxna.</p>
+    </div>
+    </section>
+    <section class="two-columns">
+    <div class="column">
+      <h2>Gåvor</h2>
+      <p>Er närvaro betyder allt för oss.</p>
+      <p>Vill ni ändå ge en gåva blir ett bidrag till vår bröllopsresa mycket uppskattat.</p>
+      <p>Swish går via Emma Harlin på 0707871560, märk med "Bröllopsgåva" och vilka/vem den är ifrån.</p>
+    </div>
+  
+    <div class="column">
+      <h2>Dagen innan</h2>
+      <p>För den som vill tjuvstarta firandet träffas vi gärna över ett glas redan kvällen innan.</p>
+      <p>Fredagen den 9/10 mellan kl. 19–21 hittar ni oss på Mr French. Kom förbi, säg hej och skåla med oss!</p>
+      <p>Adress: Tullhus 2, Skeppsbron</p>
+    </div>
+    </section>
+
+
+       <div class="divider"></div>
+
+            <!-- Toastmasters -->
+    <section>
+
+      <h2>Toastmasters</h2>
+
+      <p>Vill du hålla tal eller ordna ett spex? </p>
+      <p>Kontakta då våra kära toastmasters Emilia Skärbo och Klas Thorgren <strong>senast 10 september</strong> via toastmasters.emiliaklas@gmail.com</p>
+      <a href="mailto:toastmasters.emiliaklas@gmail.com" class="button">
+      Kontakta oss
+      </a>
+      <img src="EMILIAKLAS3.png" alt="Schema" class="section-simage">
+      <p></p>
+    </section>
+
+    
+  <div class="divider"></div>
+    
+    <!-- tärnor -->
+    <section  class="y2">
+    <h2>Brudfölje</h2>
+    <p>Har ni några frågor så kan vårat fina brudfölje hjälpa er.</p>
+      <div class="two-wrapper">
+      <div class="two">
+        <p>Brudtärna</p>
+        <H2>Emma Harlin</H2>
+        <p>Saras lillasyster</p>
+        <p>0707871560</p>
+      </div>
+      <div class="divider-vertical"></div>
+      <div Class="two">
+        <p>Marskalk</p>
+        <h2>Gabriel Petersén</h2>
+        <p>Bertils bästa vän</p>
+        <p>0739600897</p>
+      </div>
+     </div> 
+    <img src="EmmaGabbe.png" alt="Schema" class="section-image">
+    </section>
+    
+    <div class="divider"></div>
+
+
+    <!-- Plats -->
+    
+    <section>
+      <h2>Plats</h2>
+      <p>Slottskyrkan</p>
+      <p>Kungliga slottet</p>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1017.7019452763561!2d18.07141176710323!3d59.326210467717814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x465f9dda0c60e44d%3A0xc4ac2c0e701c4690!2sSlottsbacken%20107%2C%20111%2030%20Stockholm!5e0!3m2!1sen!2sse!4v1768773968637!5m2!1sen!2sse" 
+      class="google-map"
+      allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </section>
+    
+    <div class="divider"></div>
+
+      <!-- Sluttext -->
+    
+    <footer>
+      <p>Vi längtar!</p>
+      <p>Kram Sara och Bertil</p>
+    </footer>
+
+    <!-- LOGGA -->
+    
+  <div class="logo-container">
+    <img src="LOGGASB2.png" alt="Logga bröllop" class="logo">
+  </div>
+  </main>
+  
 </body>
 </html>
