@@ -57,15 +57,45 @@ if (localStorage.getItem("authenticated") === "true") {
       <p>Vi längtar till att fira nyår tillsammans med er!</p>
       <p>Här hittar ni all information och lite till.</p>
     </section>
-   <!--
-     RSVP
-    <section>
-      <h2>RSVP</h2>
-      <p>Vi ber alla gäster att fyll i formuläret via länken.</p>
-      <p>Svara senast <strong>1 juni 2026</strong>.</p>
-      <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScHrKeJ1vGrmIWcAcquOwnnVA5kGy28hq9IMCMLXmomcRIV8A/viewform" target="_blank">OSA här</a>
-    </section>
-    -->
+
+    
+<!-- ANMÄLAN -->
+<section id="osa">
+  <h2>OSA – vilka kommer?</h2>
+  <p>Anmäl dig och ditt sällskap nedan.</p>
+
+  <form id="guestForm">
+    <div id="guestFields"></div>
+
+    <button type="button" id="addGuestButton" class="button">
+      + Lägg till person
+    </button>
+
+    <button type="submit" id="registerButton" class="button">
+      Skicka anmälan
+    </button>
+  </form>
+</section>
+
+<div class="divider"></div>
+
+<!-- GÄSTLISTA -->
+<section id="guest-section">
+  <h2>Vilka kommer?</h2>
+
+  <p>
+    <strong><span id="guestCount">0</span></strong>
+    personer anmälda
+  </p>
+
+  <ul id="guestList">
+    <!-- Gäster hämtas automatiskt från Supabase -->
+  </ul>
+
+  <p>Gästlistan uppdateras live!</p>
+</section>
+
+    
 <div class="divider"></div>
     
         <!-- Schema -->
