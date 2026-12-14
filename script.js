@@ -1,13 +1,8 @@
+
 const SUPABASE_URL = "https://mnmqsilscoriwrnhepgs.supabase.co";
 const SUPABASE_KEY = "sb_publishable_0VvQcdz_XLqTKZl6Am3tmQ_65_gJ-tv";
 
-
-
-// ==========================================
-// NYÅRSAFTON 2026 – GÄSTLISTA
-// Supabase configuration
-// ==========================================
-
+const MAX_GUESTS = 5;
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -35,10 +30,14 @@ async function loadGuests() {
         return;
     }
 
-    // Rensa listan
+    if (!data) {
+        list.textContent = "Gästlistan är för tillfället tom.";
+        count.textContent = "0";
+        return;
+    }
+
     list.replaceChildren();
 
-    // Visa alla gäster
     data.forEach((guest, index) => {
         const li = document.createElement("li");
 
@@ -52,7 +51,6 @@ async function loadGuests() {
         list.appendChild(li);
     });
 
-    // Uppdatera antal gäster
     count.textContent = data.length;
 }
 
@@ -67,8 +65,8 @@ function addGuestField() {
 
     const fieldCount = container.querySelectorAll(".guest-row").length;
 
-    if (fieldCount >= 20) {
-        alert("Max 20 personer per anmälan.");
+    if (fieldCount >= MAX_GUESTS) {
+        alert(`Max ${MAX_GUESTS} personer per anmälan.`);
         return;
     }
 
@@ -86,14 +84,17 @@ function addGuestField() {
     removeButton.type = "button";
     removeButton.textContent = "Ta bort";
     removeButton.className = "remove-guest";
+
     removeButton.addEventListener("click", () => {
         row.remove();
         updateFieldNumbers();
+        updateAddButton();
     });
 
     row.append(input, removeButton);
     container.appendChild(row);
 
+    updateAddButton();
     input.focus();
 }
 
@@ -110,6 +111,23 @@ function updateFieldNumbers() {
 }
 
 // ==========================================
+// UPPDATERA LÄGG TILL-KNAPPEN
+// ==========================================
+
+function updateAddButton() {
+    const button = document.getElementById("addGuestButton");
+    const fieldCount = document.querySelectorAll(".guest-row").length;
+
+    if (!button) return;
+
+    button.disabled = fieldCount >= MAX_GUESTS;
+
+    button.textContent = fieldCount >= MAX_GUESTS
+        ? "Max 5 personer"
+        : "+ Lägg till person";
+}
+
+// ==========================================
 // REGISTRERA FLERA GÄSTER
 // ==========================================
 
@@ -117,21 +135,20 @@ async function registerGuests(event) {
     event.preventDefault();
 
     const button = document.getElementById("registerButton");
-
     const inputs = document.querySelectorAll(".guest-name");
 
     const names = [...inputs].map(input => input.value.trim());
 
-    // Kontrollera att alla namn är ifyllda
-    if (
-        names.length === 0 ||
-        names.some(name => name.length < 2 || name.length > 50)
-    ) {
+    if (names.length === 0 || names.length > MAX_GUESTS) {
+        alert(`Du kan anmäla mellan 1 och ${MAX_GUESTS} personer.`);
+        return;
+    }
+
+    if (names.some(name => name.length < 2 || name.length > 50)) {
         alert("Fyll i alla namn korrekt (2–50 tecken).");
         return;
     }
 
-    // Undvik dubbla namn i samma anmälan
     const uniqueNames = names.map(name => name.toLowerCase());
 
     if (new Set(uniqueNames).size !== uniqueNames.length) {
@@ -151,12 +168,10 @@ async function registerGuests(event) {
             throw error;
         }
 
-        // Återställ formuläret
         const form = document.getElementById("guestForm");
-        form.reset();
-
-        // Behåll ett tomt namnfält
         const container = document.getElementById("guestFields");
+
+        form.reset();
         container.replaceChildren();
 
         addGuestField();
@@ -170,7 +185,8 @@ async function registerGuests(event) {
         alert("Något gick fel. Försök igen!");
     } finally {
         button.disabled = false;
-        button.textContent = "Anmäl hela sällskapet";
+        button.textContent = "Skicka anmälan";
+        updateAddButton();
     }
 }
 
@@ -225,4 +241,3 @@ document.addEventListener("DOMContentLoaded", () => {
     subscribeToGuestUpdates();
 
 });
-
